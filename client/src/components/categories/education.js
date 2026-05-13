@@ -1,5 +1,4 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
 import "./Categories.css";
 
 import eduMain from "./images/education/edu_main.jpeg";
@@ -10,8 +9,6 @@ import skillImg from "./images/education/skill.jpeg";
 import { Link } from "react-router-dom";
 
 function Education() {
-  const navigate = useNavigate();
-
   return (
     <div className="subcategory-page">
       <section
@@ -42,7 +39,7 @@ function Education() {
         <h2>Explore Educational Help</h2>
 
         <div className="subcategory-grid">
-          <div className="subcategory-card">
+          <Link to="/request" className="subcategory-card">
             <img 
               src={hwImg}
               alt="Homework Help"
@@ -59,16 +56,16 @@ function Education() {
               <li>Sciences</li>
               <li>Language</li>
             </ul>
-          </div>
+          </Link>
 
-          <div className="subcategory-card">
+          <Link to="/request" className="subcategory-card">
             <div className="subcategory-image-box turtoring-box">
               <img 
               src={tutImg}
               alt="Tutoring"
               className="subcategory-image"
               />
-            </div>
+              </div>
             <h3>Tutoring</h3>
             <p>
               Struggling with a subject? Get tutoring help.
@@ -79,9 +76,9 @@ function Education() {
               <li>Exam Preperation</li>
               <li>See improvements over time</li>
             </ul>
-          </div>
+          </Link>
 
-          <div className="subcategory-card">
+          <Link to="/request" className="subcategory-card">
             <div className="subcategory-image-box repairs-box">
               <img 
               src={skillImg}
@@ -99,7 +96,7 @@ function Education() {
               <li>Start learning a new language </li>
               <li>etc</li>
             </ul>
-          </div>
+          </Link>
         </div>
       </section>
 
@@ -111,19 +108,17 @@ function Education() {
         </p>
 
         <div className="categories-action-buttons">
-          <button
+          <Link to="/request"
             className="request-btn"
-            onClick={() => navigate("/request")}
           >
             Request Help
-          </button>
+          </Link>
 
-          <button
+          <Link to="/offer"
             className="offer-btn"
-            onClick={() => navigate("/offer")}
           >
             Offer a Service
-          </button>
+          </Link>
         </div>
       </section>
     </div>

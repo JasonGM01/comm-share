@@ -1,6 +1,6 @@
-<<<<<<< Updated upstream
 import React from "react";
 import { useNavigate } from "react-router-dom";
+import '../App.css';
 
 function Profile({ user, setUser }) {
   const navigate = useNavigate();
@@ -76,7 +76,12 @@ function Profile({ user, setUser }) {
       }
 
       setUser(data);
-      setProfile(data);
+      setProfile({
+        name: data.name,
+        about: data.about,
+        skills: Array.isArray(data.skills),
+        image: data.image,
+      });
       setEditing(false);
     } catch (err) {
       console.error(err);
@@ -120,10 +125,10 @@ function Profile({ user, setUser }) {
           <textarea name="about" value={profile.about} onChange={handleChange} placeholder="About" />
           <br />
 
-          <input value={profile.skills.join(",")} onChange={handleSkillsChange} placeholder="Skills" />
+          <input value={(profile.skills || []).join(",")} onChange={handleSkillsChange} placeholder="Skills" />
           <br />
 
-          <button onClick={handleSave}>Save Profile</button>
+          <button className="edit-button" onClick={handleSave}>Save Profile</button>
         </>
       ) : (
         <>
@@ -131,27 +136,18 @@ function Profile({ user, setUser }) {
           <p>{profile.about}</p>
 
           <div>
-            {profile.skills.map((skill, i) => (
+            {(profile.skills || []).map((skill, i) => (
               <span key={i} style={{ marginRight: "6px" }}>{skill}</span>
             ))}
           </div>
 
           <br />
-          <button onClick={() => setEditing(true)}>Edit Profile</button>
-          <br />
-          <button onClick={handleLogout}>Logout</button>
+          <button className="edit-button" onClick={() => setEditing(true)}>Edit Profile</button>
+          <button className="logout-button" onClick={handleLogout}>Logout</button>
         </>
       )}
     </div>
   );
-=======
-import React from 'react';
-
-function Profile(){
-    return (
-        <div>code</div>
-    );
->>>>>>> Stashed changes
 }
 
 export default Profile;

@@ -68,6 +68,11 @@
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
   text-align: left;
   padding-bottom: 18px;
+  text-decoration: none;
+}
+
+.subcategory-card:hover{
+  text-decoration: underline;
 }
 
 .subcategory-image-box {
@@ -99,6 +104,7 @@
 }
 
 .subcategory-card h3 {
+  text-decoration: none;
   padding: 16px 16px 8px;
   margin: 0;
   cursor: pointer;
@@ -133,6 +139,7 @@
   border-radius: 14px;
   text-align: center;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  text-decoration: none;
 }
 
 .categories-bottom-actions h2 {
@@ -157,6 +164,7 @@
   border-radius: 8px;
   font-size: 1rem;
   cursor: pointer;
+  text-decoration: none;
 }
 
 .request-btn {
@@ -167,6 +175,7 @@
 
 .request-btn:hover {
   background-color: #5f8f4e;
+  text-decoration: underline;
 }
 
 .offer-btn {
@@ -177,6 +186,7 @@
 
 .offer-btn:hover {
   background-color: #eff6ff;
+  text-decoration: underline;
 }
 
 

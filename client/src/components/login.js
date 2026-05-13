@@ -100,7 +100,7 @@ function Login({ setUser }) {
 
         <br />
 
-        <button style={{ marginTop: "20px" }} onClick={handleSubmit}>
+        <button className="loginButton" style={{ marginTop: "20px" }} onClick={handleSubmit}>
           {isSignup ? "Create Account" : "Login"}
         </button>
 

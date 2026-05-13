@@ -38,7 +38,7 @@ function Offer() {
     e.preventDefault();
 
     try {
-      const res = await fetch("http://localhost:3001/api/offers", {
+      const res = await fetch("http://localhost:3001/api/offers/create", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -76,50 +76,80 @@ function Offer() {
     return <p>Loading offers...</p>;
   }
 
- return (
-  <div className="offer-page">
-    <section className="offer-hero">
-      <h1>Offer a Skill</h1>
-      <p>Share your skills with your community and help someone who needs support.</p>
-    </section>
+  async function handleDelete(id) {
+  try {
+    const res = await fetch(`http://localhost:3001/api/offers/${id}`, {
+      method: "DELETE",
+    });
 
-    {error && <p className="error-message">{error}</p>}
+    if (!res.ok) {
+      throw new Error("Failed to delete offer");
+    }
 
-    <form className="offer-form-card" onSubmit={handleSubmit}>
-      <input type="text" placeholder="Skill title" value={title} onChange={(e) => setTitle(e.target.value)} required />
-      <textarea placeholder="Describe your skill" value={desc} onChange={(e) => setDesc(e.target.value)} required />
-      <input type="number" placeholder="Hourly rate" value={rate} onChange={(e) => setRate(e.target.value)} required />
-      <input type="text" placeholder="Category" value={category} onChange={(e) => setCategory(e.target.value)} required />
-      <input type="text" placeholder="Availability" value={availability} onChange={(e) => setAvailability(e.target.value)} required />
-      <input type="email" placeholder="Contact Email" value={email} onChange={(e) => setEmail(e.target.value)} required />
-      <input type="text" placeholder="City" value={location} onChange={(e) => setLocation(e.target.value)} required/>
-      <button type="submit">Post Offer</button>
-    </form>
+    setOffers(offers.filter((offer) => offer._id !== id));
+  } catch (err) {
+    console.log(err);
+    setError("Could not delete offer");
+  }
+}
 
-    <section className="offers-section">
-      <h2>Available Offers</h2>
+  return (
+    <div className="offer-page">
+      <section className="offer-hero">
+        <h1>Offer a Skill</h1>
+        <p>Share your skills with your community and help someone who needs support.</p>
+      </section>
 
-      {offers.length === 0 ? (
-        <p className="empty-message">No offers available.</p>
-      ) : (
-        <div className="offer-list">
-          {offers.map((offer) => (
-            <div key={offer._id || offer.id} className="offer-card">
-              <h3>{offer.title}</h3>
-              <p>{offer.desc}</p>
-              <p><strong>Rate:</strong> ${offer.rate}</p>
-              <p><strong>Category:</strong> {offer.category}</p>
-              <p><strong>Availability:</strong> {offer.availability}</p>
-              <p><strong>Status:</strong> {offer.status || "open"}</p>
-              <p><strong>Email:</strong> {offer.email}</p>
-              <p><strong>Location:</strong> {offer.location}</p>
-            </div>
-          ))}
-        </div>
-      )}
-    </section>
-  </div>
-);
+      {error && <p className="error-message">{error}</p>}
+
+      <form className="offer-form-card" onSubmit={handleSubmit}>
+        <input type="text" placeholder="Skill title" value={title} onChange={(e) => setTitle(e.target.value)} required />
+        <textarea placeholder="Describe your skill" value={desc} onChange={(e) => setDesc(e.target.value)} required />
+        <input type="number" placeholder="Hourly rate" value={rate} onChange={(e) => setRate(e.target.value)} required />
+        <select
+          value={category}
+          onChange={(e) => setCategory(e.target.value)}
+          required
+        >
+          <option value="">Select a category</option>
+          <option value="Home Services">Home Services</option>
+          <option value="Education & Tutoring">Education & Tutoring</option>
+          <option value="Technology Help">Technology Help</option>
+          <option value="Errands & Assistance">Errands & Assistance</option>
+          <option value="Rides & Vehicle Help">Rides & Vehicle Help</option>
+        </select>
+        <input type="text" placeholder="Availability" value={availability} onChange={(e) => setAvailability(e.target.value)} required />
+        <input type="email" placeholder="Contact Email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+        <input type="text" placeholder="City" value={location} onChange={(e) => setLocation(e.target.value)} required />
+        <button type="submit">Post Offer</button>
+      </form>
+
+      <section className="offers-section">
+        <h2>Available Offers</h2>
+
+        {offers.length === 0 ? (
+          <p className="empty-message">No offers available.</p>
+        ) : (
+          <div className="offer-list">
+            {offers.map((offer) => (
+              <div key={offer._id || offer.id} className="offer-card">
+                <p><strong>ID</strong> {offer._id}</p>
+                <h3>{offer.title}</h3>
+                <button className="delete-button" onClick={() => handleDelete(offer._id)}>Delete</button>
+                <p>{offer.desc}</p>
+                <p><strong>Rate:</strong> ${offer.rate}</p>
+                <p><strong>Category:</strong> {offer.category}</p>
+                <p><strong>Availability:</strong> {offer.availability}</p>
+                <p><strong>Status:</strong> {offer.status || "open"}</p>
+                <p><strong>Email:</strong> {offer.email}</p>
+                <p><strong>Location:</strong> {offer.location}</p>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+    </div>
+  );
 }
 
 export default Offer;

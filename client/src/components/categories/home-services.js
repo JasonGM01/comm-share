@@ -1,5 +1,4 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
 import "./Categories.css";
 
 import homeMain from "./images/home-services/homeMain.jpeg"
@@ -11,8 +10,6 @@ import repairImg from "./images/home-services/minorRepair.jpeg";
 import { Link } from "react-router-dom";
 
 function HomeServices() {
-  const navigate = useNavigate();
-
   return (
     <div className="subcategory-page">
       <section 
@@ -37,13 +34,13 @@ function HomeServices() {
         <Link to="/categories">Browse Categories</Link>
         <span> &gt; </span>
         <span className="current">Home Services</span>
-        </div>
+      </div>
 
       <section className="subcategory-content-section">
         <h2>Explore Home Service Types</h2>
 
         <div className="subcategory-grid">
-          <div className="subcategory-card">
+          <Link to="/request" className="subcategory-card">
             <img
             src={cleanImg}
             alt="Cleaning"
@@ -59,9 +56,9 @@ function HomeServices() {
               <li>Vacuuming and mopping</li>
               <li>General tidying</li>
             </ul>
-          </div>
+          </Link>
 
-          <div className="subcategory-card">
+          <Link to="/request" className="subcategory-card">
             <div className="subcategory-image-box furniture-box">
               <img
               src={furnImg}
@@ -79,16 +76,16 @@ function HomeServices() {
               <li>Desks and tables</li>
               <li>Storage units</li>
             </ul>
-          </div>
+          </Link>
 
-          <div className="subcategory-card">
+          <Link to="/request" className="subcategory-card">
             <div className="subcategory-image-box yard-box">
               <img
               src={yardImg}
               alt="Yard Work"
               className="subcategory-image"
               />
-            </div>
+              </div>
             <h3>Yard Work</h3>
             <p>
               Outdoor help for basic lawn care and garden maintenance tasks.
@@ -99,16 +96,16 @@ function HomeServices() {
               <li>Pulling weeds</li>
               <li>Watering plants</li>
             </ul>
-          </div>
+          </Link>
 
-          <div className="subcategory-card">
+          <Link to="/request" className="subcategory-card">
             <div className="subcategory-image-box repairs-box">
               <img
               src={repairImg}
               alt="Minor Repair"
               className="subcategory-image"
               />
-            </div>
+              </div>
             <h3>Minor Repairs</h3>
             <p>
               Assistance with small household fixes and general maintenance.
@@ -119,7 +116,7 @@ function HomeServices() {
               <li>Hanging curtains</li>
               <li>Basic touch-ups</li>
             </ul>
-          </div>
+          </Link>
         </div>
       </section>
 
@@ -131,19 +128,17 @@ function HomeServices() {
         </p>
 
         <div className="categories-action-buttons">
-          <button
+          <Link to="/request"
             className="request-btn"
-            onClick={() => navigate("/request")}
           >
             Request Help
-          </button>
+          </Link>
 
-          <button
+          <Link to="/offer"
             className="offer-btn"
-            onClick={() => navigate("/offer")}
           >
             Offer a Service
-          </button>
+          </Link>
         </div>
       </section>
     </div>

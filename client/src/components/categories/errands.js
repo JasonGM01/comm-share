@@ -1,5 +1,4 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
 import "./Categories.css";
 
 import errandMain from "./images/errands/errandMain.jpeg";
@@ -11,15 +10,13 @@ import moveImg from "./images/errands/moving.jpeg";
 import { Link } from "react-router-dom";
 
 function Errands() {
-  const navigate = useNavigate();
-
   return (
     <div className="subcategory-page">
-      <section 
-      className="categories-hero"
-      style={{
-      backgroundImage: `linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url(${errandMain})`
-      }}
+      <section
+        className="categories-hero"
+        style={{
+          backgroundImage: `linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)), url(${errandMain})`
+        }}
       >
         <div className="subcategory-hero-content">
           <h1>Errands & Assitance</h1>
@@ -36,17 +33,17 @@ function Errands() {
         <Link to="/categories">Browse Categories</Link>
         <span> &gt; </span>
         <span className="current">Errands</span>
-        </div>
+      </div>
 
       <section className="subcategory-content-section">
         <h2>Explore help with Errands </h2>
 
         <div className="subcategory-grid">
-          <div className="subcategory-card">
+          <Link to="/request" className="subcategory-card">
             <img
-            src={grocImg}
-            alt="Grocery & Shopping"
-            className="subcategory-image"
+              src={grocImg}
+              alt="Grocery & Shopping"
+              className="subcategory-image"
             />
             <h3>Grocery & Shopping</h3>
             <p>
@@ -58,94 +55,92 @@ function Errands() {
               <li>Running store errands</li>
               <li>Buying last-minute items</li>
             </ul>
-          </div>
+          </Link>
 
-          <div className="subcategory-card">
-            <div className="subcategory-image-box turtoring-box">
-              <img
+        <Link to="/request" className="subcategory-card">
+          <div className="subcategory-image-box turtoring-box">
+            <img
               src={delivImg}
               alt="Grocery & Shopping"
               className="subcategory-image"
-              />
-            </div>
-            <h3>Pickup & Delivery</h3>
-            <p>
-              Have items picked up or dropped off quickly
-            </p>
-            <ul>
-              <li>Package pickup</li>
-              <li>Food Delivery</li>
-              <li>Item drop off</li>
-              <li>Purchase returns</li>
-            </ul>
+            />
           </div>
+          <h3>Pickup & Delivery</h3>
+          <p>
+            Have items picked up or dropped off quickly
+          </p>
+          <ul>
+            <li>Package pickup</li>
+            <li>Food Delivery</li>
+            <li>Item drop off</li>
+            <li>Purchase returns</li>
+          </ul>
+        </Link>
 
-          <div className="subcategory-card">
-            <div className="subcategory-image-box repairs-box">
-              <img
+        <Link to="/request" className="subcategory-card">
+          <div className="subcategory-image-box repairs-box">
+            <img
               src={assitImg}
               alt="Personal Assitance"
               className="subcategory-image"
-              />
-            </div>
-            <h3>Personal Assistance</h3>
-            <p>
-              Extra help with daily tasks and organization.
-            </p>
-            <ul>
-              <li>Scheduling appointments</li>
-              <li>Offerrganization</li>
-              <li>Making calls or bookings</li>
-              <li>Task Reminders</li>
-            </ul>
+            />
           </div>
+          <h3>Personal Assistance</h3>
+          <p>
+            Extra help with daily tasks and organization.
+          </p>
+          <ul>
+            <li>Scheduling appointments</li>
+            <li>Offerrganization</li>
+            <li>Making calls or bookings</li>
+            <li>Task Reminders</li>
+          </ul>
+        </Link>
 
-          <div className="subcategory-card">
-            <div className="subcategory-image-box repairs-box">
-              <img
+        <Link to="/request" className="subcategory-card">
+          <div className="subcategory-image-box repairs-box">
+            <img
               src={moveImg}
               alt="Moving & Towing"
               className="subcategory-image"
-              />
-            </div>
-            <h3>Moving and Towing</h3>
-            <p>
-              Get help transporting items or moving from place to place.
-            </p>
-            <ul>
-              <li>Moving furniture</li>
-              <li>Towing assistance</li>
-              <li>Loading/unloading heavy objects</li>
-              <li>Helping with small moves</li>
-            </ul>
+            />
           </div>
+          <h3>Moving and Towing</h3>
+          <p>
+            Get help transporting items or moving from place to place.
+          </p>
+          <ul>
+            <li>Moving furniture</li>
+            <li>Towing assistance</li>
+            <li>Loading/unloading heavy objects</li>
+            <li>Helping with small moves</li>
+          </ul>
+        </Link>
         </div>
-      </section>
+      </section >
 
-      <section className="categories-bottom-actions">
-        <h2>Need help or ready to help?</h2>
-        <p>
-          Post a request for errands help or offer your skills to others in
-          your community.
-        </p>
+    <section className="categories-bottom-actions">
+      <h2>Need help or ready to help?</h2>
+      <p>
+        Post a request for errands help or offer your skills to others in
+        your community.
+      </p>
 
-        <div className="categories-action-buttons">
-          <button
-            className="request-btn"
-            onClick={() => navigate("/request")}
-          >
-            Request Help
-          </button>
+      <div className="categories-action-buttons">
+        <Link to="/request"
+          className="request-btn"
+        >
+          Request Help
+        </Link>
 
-          <button
-            className="offer-btn"
-            onClick={() => navigate("/offer")}
-          >
-            Offer a Service
-          </button>
-        </div>
-      </section>
-    </div>
+        <Link to="/offer"
+          className="offer-btn"
+        >
+          Offer a Service
+        </Link>
+      </div>
+    </section>
+    </div >
   );
 }
 

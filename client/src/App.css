@@ -339,3 +339,26 @@ button {
 .empty-message {
   text-align: center;
 }
+
+/* PROFILE */
+.edit-button{
+      padding: 10px 16px;;
+      margin-top: 12px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background-color: #5a8a4a;
+      color: white;
+      font-weight: bold;
+}
+
+.logout-button{
+      padding: 10px 16px;;
+      margin-top: 12px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background-color: #fd2c2c;
+      color: white;
+      font-weight: bold;
+}

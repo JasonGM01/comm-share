@@ -1,5 +1,4 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
 import "./Categories.css";
 
 import vehicleMain from "./images/vehicle/vechicleMain.jpeg"
@@ -11,8 +10,6 @@ import troubleImg from "./images/vehicle/troubleshoot.jpeg";
 import { Link } from "react-router-dom";
 
 function Vehicle() {
-  const navigate = useNavigate();
-
   return (
     <div className="subcategory-page">
       <section
@@ -41,7 +38,7 @@ function Vehicle() {
         <h2>Explore Rides & Vehicle Help</h2>
 
         <div className="subcategory-grid">
-          <div className="subcategory-card">
+          <Link to="/request" className="subcategory-card">
             <img
             src={rideImg}
             alt="Device Setup"
@@ -57,9 +54,9 @@ function Vehicle() {
               <li>Airport drop-off/pickup</li>
               <li>Local transportation</li>
             </ul>
-          </div>
+          </Link>
 
-          <div className="subcategory-card">
+          <Link to="/request" className="subcategory-card">
             <div className="subcategory-image-box wifi-box">
               <img
               src={maintImg}
@@ -77,9 +74,9 @@ function Vehicle() {
               <li>Battery and bulb replacement</li>
               <li>Car washing & detailing</li>
             </ul>
-          </div>
+          </Link>
 
-          <div className="subcategory-card">
+          <Link to="/request" className="subcategory-card">
             <div className="subcategory-image-box computer-box">
               <img
               src={troubleImg}
@@ -97,10 +94,8 @@ function Vehicle() {
               <li>Locked out of car</li>
               <li>Roadside assistance help</li>
             </ul>
-          </div>
+          </Link>
         </div>
-
-
       </section>
 
       <section className="categories-bottom-actions">
@@ -111,19 +106,17 @@ function Vehicle() {
         </p>
 
         <div className="categories-action-buttons">
-          <button
+          <Link to="/request"
             className="request-btn"
-            onClick={() => navigate("/request")}
           >
             Request Help
-          </button>
+          </Link>
 
-          <button
+          <Link to="/request"
             className="offer-btn"
-            onClick={() => navigate("/offer")}
           >
             Offer a Service
-          </button>
+          </Link>
         </div>
       </section>
     </div>

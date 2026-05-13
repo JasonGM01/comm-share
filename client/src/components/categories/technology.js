@@ -1,5 +1,4 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
 import "./Categories.css";
 
 import techMain from "./images/technology/techMain.jpeg"
@@ -11,8 +10,6 @@ import phoneImg from "./images/technology/phoneHelp.jpeg";
 import { Link } from "react-router-dom";
 
 function Technology() {
-  const navigate = useNavigate();
-
   return (
     <div className="subcategory-page">
       <section
@@ -41,7 +38,8 @@ function Technology() {
         <h2>Explore Technology Help</h2>
 
         <div className="subcategory-grid">
-          <div className="subcategory-card">
+
+          <Link to="/request" className="subcategory-card">
             <img
             src={devImg}
             alt="Device Setup"
@@ -57,9 +55,9 @@ function Technology() {
               <li>Initial Configuations</li>
               <li>Installing an app or creating an account</li>
             </ul>
-          </div>
+          </Link>
 
-          <div className="subcategory-card">
+          <Link to="/request" className="subcategory-card">
             <div className="subcategory-image-box wifi-box">
               <img
               src={wifiImg}
@@ -77,9 +75,9 @@ function Technology() {
               <li>Fixing Connection Drops</li>
               <li>Extending WiFi range</li>
             </ul>
-          </div>
+          </Link>
 
-          <div className="subcategory-card">
+          <Link to="/request" className="subcategory-card">
             <div className="subcategory-image-box computer-box">
               <img
               src={deskImg}
@@ -97,9 +95,9 @@ function Technology() {
               <li>System updates</li>
               <li>Upgrade old hardware</li>
             </ul>
-          </div>
+          </Link>
 
-          <div className="subcategory-card">
+          <Link to="/request" className="subcategory-card">
             <div className="subcategory-image-box computer-box">
               <img
               src={phoneImg}
@@ -117,10 +115,8 @@ function Technology() {
               <li>Fixing app crashes</li>
               <li>Notifications and settings</li>
             </ul>
+          </Link>
           </div>
-        </div>
-
-
       </section>
 
       <section className="categories-bottom-actions">
@@ -131,19 +127,17 @@ function Technology() {
         </p>
 
         <div className="categories-action-buttons">
-          <button
+          <Link to="/request"
             className="request-btn"
-            onClick={() => navigate("/request")}
           >
             Request Help
-          </button>
+          </Link>
 
-          <button
+          <Link to="/offer"
             className="offer-btn"
-            onClick={() => navigate("/offer")}
           >
             Offer a Service
-          </button>
+          </Link>
         </div>
       </section>
     </div>
