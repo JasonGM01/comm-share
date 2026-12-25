@@ -3,8 +3,8 @@ services:
     build: ./server
     ports:
       - "3001:3001"
-    environment:
-      - MONGO_URI=mongodb+srv://jakisakilla_db_user:commshare123@commshare.pjq3n70.mongodb.net/?appName=commshare 
+    env_file:
+      - ./server/.env 
     volumes:
       - ./server:/app
       - /app/node_modules

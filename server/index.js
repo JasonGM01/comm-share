@@ -5,7 +5,7 @@ const mongoose = require("mongoose");
 require("dotenv").config({path: "./server/.env"});
 
 const app = express();
-const PORT = 3001;
+const PORT = process.env.PORT;
 
 app.use(cors(
   { origin: "http://localhost:3000", 
