@@ -4,7 +4,7 @@ services:
     ports:
       - "3001:3001"
     env_file:
-      - ./server/.env 
+      - .env 
     volumes:
       - ./server:/app
       - /app/node_modules

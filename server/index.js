@@ -2,7 +2,7 @@ const express = require("express");
 const cors = require("cors");
 const session = require("express-session");
 const mongoose = require("mongoose");
-require("dotenv").config({path: "./server/.env"});
+require("dotenv").config({path: "./.env"});
 
 const app = express();
 const PORT = process.env.PORT;
